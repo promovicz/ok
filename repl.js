@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-var ok = require('./oK');
+var oK = require('./oK');
 var fs = require('fs');
 var os = require('os');
 var path = require('path');
@@ -82,11 +82,11 @@ function writep(dt, x, y) {
 	else 	{ fs.writeSync(process.stdout.fd, s); }
 	return y;
 }
-for (var i = 0; i < 2; i++) { ok.setIO('0:', i, function(x) { return readp(0,x); }); }
-for (var i = 0; i < 2; i++) { ok.setIO('1:', i, function(x) { return readp(1,x); }); }
-for (var i = 0; i < 2; i++) { ok.setIO('5:', 1, function(x) { return conv.tok(ok.format(x)); }); }
-for (var i = 2; i < 6; i++) { ok.setIO('0:', i, function(x,y) { return writep(0,x,y); }); }
-for (var i = 2; i < 6; i++) { ok.setIO('1:', i, function(x,y) { return writep(1,x,y); }); }
+for (var i = 0; i < 2; i++) { oK.setIO('0:', i, function(x) { return readp(0,x); }); }
+for (var i = 0; i < 2; i++) { oK.setIO('1:', i, function(x) { return readp(1,x); }); }
+for (var i = 0; i < 2; i++) { oK.setIO('5:', 1, function(x) { return conv.tok(oK.format(x)); }); }
+for (var i = 2; i < 6; i++) { oK.setIO('0:', i, function(x,y) { return writep(0,x,y); }); }
+for (var i = 2; i < 6; i++) { oK.setIO('1:', i, function(x,y) { return writep(1,x,y); }); }
 
 var env = oK.baseEnv();
 
@@ -108,7 +108,7 @@ if (process.argv.length > 2) {
 }
 
 // actual REPL
-process.stdout.write('oK v' + ok.version + ' (inspired by K5: http://kparc.com/k.txt; \\h for help)\n');
+process.stdout.write('oK v' + oK.version + ' (inspired by K5: http://kparc.com/k.txt; \\h for help)\n');
 var rl = readline.createInterface({
 	input:  process.stdin,
 	output: process.stdout,

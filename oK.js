@@ -989,3 +989,6 @@ function go(exp, env) {
     }
 
 })()
+
+// node: require('./oK') gives the same interface
+if (typeof module !== 'undefined' && module.exports) { module.exports = oK; }
